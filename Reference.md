@@ -3,11 +3,12 @@
 Stellaria class is an entry point to your application or service.
 
 ## Constructor
-### [JSDoc](https://jsdoc.app/index.html)
 
 ```
 Stellaria(params, name = "GCS");
 ```
+
+### [JSDoc](https://jsdoc.app/index.html)
 
 * @param {string} [name="GCS"] - Put "GCS" if you use Google Cloud Storage
 * @param {JSON} params - Setting parameter using authorization. This must include 'clientId', 'redirectUrl' and 'scope'
@@ -57,15 +58,46 @@ const stellaria = new Stellaria(params, "GCP");
 # GCS
 GCS is an API which connects between your application and Google Cloud Platform.
 
+## Constructor
+```
+GCS(params)
+```
+### [JSDoc](https://jsdoc.app/index.html)
+
+* @param {JSON} params - Setting parameter using authorization. This must include 'clientId', 'redirectUrl' and 'scope'
+
+### Usage
+#### GCS(params: JSON)
+Make new instance of GCS with params.
+
+##### Example
+```
+const params = {
+  clientId: [Client ID you get on Google API Console],
+  redirectUrl: [Redirect URL Google OAuth gives access token],
+  scope: [Scope you set on Google API Console],
+}
+
+const gcs = new GCS(params);
+```
+
+## Method
+### oauthSignIn()
+`oauthSignIn` gets an access token to access to Google Cloud Storage you want to upload file through OAuth2.0.  
+The access token will be set to the redirect URL.
+
+#### [JSDoc](https://jsdoc.app/index.html)
+`oauthSignIn` has no params and returns.
+
 # ToolBox
 `ToolBox` is an API which includes toolkit.
 
 ## Constructor
-### Arguments
-This has no argument.
+### [JSDoc](https://jsdoc.app/index.html)
 ```
 ToolBox();
 ```
+This has no argument.
 
 ### Usage
 #### ToolBox()
