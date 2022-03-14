@@ -103,3 +103,31 @@ const gcs = new GCS(params);
 const location = location;
 const token = gcs.getAccessToken(location);
 ```
+
+### uploadFiles(fileList: Object, bucketName: string, accessToken: string?)
+`uploadFiles` uploads files user selected using <input type="file" multiple>.
+
+#### [JSDoc](https://jsdoc.app/index.html)
+* @param {Object} fileList - fileList is from <input type="file" multiple>
+* @param {string} bucketName - The bucket name you will upload file to.
+* @param {string} accessToken - The access token to access Google Cloud Storage
+* @returns {JSON} "ok" has the file list that was successfully uploaded. "ng" has the file list that was failed to upload.
+
+#### Example
+
+```
+<input type="file" id="file-upload" name="file-upload" multiple />
+
+</body>
+<script type="module">
+
+...
+
+const gcs = new GCS(params);
+
+...
+
+const files = document.getElementById("file-upload").files;
+const result = await gcs.uploadFiles(files, [Bucket Name]);
+</script>
+```
