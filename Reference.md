@@ -89,28 +89,17 @@ The access token will be set to the redirect URL.
 #### [JSDoc](https://jsdoc.app/index.html)
 `oauthSignIn` has no params and returns.
 
-# ToolBox
-`ToolBox` is an API which includes toolkit.
-
-## Constructor
-### [JSDoc](https://jsdoc.app/index.html)
-```
-ToolBox();
-```
-This has no argument.
-
-### Usage
-#### ToolBox()
-##### Example
-```
-const toolBox = new ToolBox();
-```
-
-## Method
-### extoMime(extension: string)
-`extoMime` converts extension into MIME type.
+### getAccessToken(location: Object)
+`getAccessToken` gets the access token to access to Google Cloud Storage from URL string which is set to the redirect URL by Google Auth.  
+It returns the access token, and sets it to an instance variable of `GCS`.  
 
 #### [JSDoc](https://jsdoc.app/index.html)
+* @param {Object} location - 'location' is set after OAuth2.0.
+* @returns {string} Access token to access to Google Cloud Storage
 
-* @param {string} extension - Extension name such as "png", "jpg" and "html"
-* @returns {string} MIME type
+#### Example
+```
+const gcs = new GCS(params);
+const location = location;
+const token = gcs.getAccessToken(location);
+```
