@@ -1,6 +1,6 @@
 # Stellaria
 
-Stellaria class is an entry point to your application or service.
+`Stellaria` class is an entry point to your application or service.
 
 ## Constructor
 
@@ -53,7 +53,27 @@ const stellaria = new Stellaria(params, "GCP");
 ```
 
 ## Method
+`Stellaria` class is an entry point to your application or service.
 
+### getAuth()
+`getAuth` provide auth page to each storage service.
+
+#### [JSDoc](https://jsdoc.app/index.html)
+No params and returns
+
+### getAuthInfo()
+`getAuthInfo` gets the information to access to storage service from redirect URL.
+
+#### [JSDoc](https://jsdoc.app/index.html)
+* @returns {JSON} Return value is JSON which includes the information to access to storage service.
+
+### uploadFiles(fileList: Object, bucketName: string)
+`uploadFiles` uploads files you selected to storage service.
+
+#### [JSDoc](https://jsdoc.app/index.html)
+* @param {Object} fileList - fileList is from <input type="file" multiple>
+* @param {string} bucketName - The bucket name you will upload file to.
+* @returns {JSON} - Return JSON includes file name list of each result; success or failed.
 
 # GCS
 GCS is an API which connects between your application and Google Cloud Platform.
