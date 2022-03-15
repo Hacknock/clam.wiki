@@ -70,7 +70,7 @@ typeof OUTPUT.uploadFiles === "function"
 ```
 
 ##### Invalid
-###### [No assumed 'name' value: number, Boolean, null, undefined, BigInt, String, Symbol, Object]()
+###### [No assumed 'name' value: number, Boolean, null, undefined, BigInt, String(not "GCS"), Symbol, Object]()
 
 **INPUT**  
 
@@ -170,9 +170,107 @@ toThrowError("params.scope is invalid. You must input string value which is URL.
 ### uploadFiles
 #### Equivalence Partitioning
 #### Boundary Value Analysis
+
+
 ## GCS
 ### Constructor
+```
+GCS(params)
+```
 #### Equivalence Partitioning
+##### Valid
+###### [Assumed valid parameter]()
+  
+**INPUT**  
+```
+params = {
+  clientId: [client ID: string],
+  redirectUrl: [redirect URL: string(URL)],
+  scope: [scope: string(scope URL)*],
+}
+```
+\* [scopes list](https://cloud.google.com/storage/docs/authentication)  
+
+**OUTPUT**  
+```
+return Object
+```
+
+**ASSERTION**  
+```
+typeof OUTPUT.getAuth === "function"
+typeof OUTPUT.getAuthInfo === "function"
+typeof OUTPUT.uploadFiles === "function"
+```
+  
+##### Invalid
+###### [Invalid input parameter, params.clientId is : number, Boolean, null, undefined, BigInt, Symbol, Object]()
+  
+**INPUT**  
+```
+params = {
+  clientId: [client ID: number, Boolean, null, undefined, BigInt, Symbol, Object],
+  redirectUrl: [redirect URL: string(URL)],
+  scope: [scope: string(scope URL)*],
+}
+```
+\* [scopes list](https://cloud.google.com/storage/docs/authentication)  
+
+**OUTPUT**  
+```
+throw Error("params.clientId is invalid value. You must set String value.");
+```
+
+**ASSERTION**  
+```
+.rejects.toThrow("params.clientId is invalid value. You must set String value.");
+```
+
+###### [Invalid input parameter, params.redirect is : number, Boolean, null, undefined, BigInt, Symbol, String(not URL), Object]()
+  
+**INPUT**  
+```
+params = {
+  clientId: [client ID: string],
+  redirectUrl: [redirect URL: number, Boolean, null, undefined, BigInt, Symbol, String(not URL), Object],
+  scope: [scope: string(scope URL)*],
+}
+```
+\* [scopes list](https://cloud.google.com/storage/docs/authentication)  
+
+**OUTPUT**  
+```
+throw Error("params.redirectUrl is invalid value. You must set string value which is an URL.");
+```
+
+**ASSERTION**  
+```
+.rejects.toThrow("params.redirectUrl is invalid value. You must set string value which is an URL.");
+```
+
+###### [Invalid input parameter, params.scope is : number, Boolean, null, undefined, BigInt, Symbol, String(not scope URL\*, not URL), Object]()
+  
+\* [scopes list](https://cloud.google.com/storage/docs/authentication)  
+  
+**INPUT**  
+```
+params = {
+  clientId: [client ID: string],
+  redirectUrl: [redirect URL: string(URL)],
+  scope: [scope: number, Boolean, null, undefined, BigInt, Symbol, String(not scope URL, not URL), Object],
+}
+```
+
+**OUTPUT**  
+```
+throw Error("params.scope is invalid value. You must set string value which is a URL in scopes. A list of scopes is in https://cloud.google.com/storage/docs/authentication .");
+```
+
+**ASSERTION**  
+```
+.rejects.toThrow("params.scope is invalid value. You must set string value which is a URL in scopes. A list of scopes is in https://cloud.google.com/storage/docs/authentication .");
+```
+
 #### Boundary Value Analysis
 ### oauthSignIn
 #### Equivalence Partitioning
