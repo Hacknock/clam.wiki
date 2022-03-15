@@ -225,7 +225,7 @@ throw Error("params.clientId is invalid value. You must set String value.");
 
 **ASSERTION**  
 ```
-.rejects.toThrow("params.clientId is invalid value. You must set String value.");
+.toThrow("params.clientId is invalid value. You must set String value.");
 ```
 
 ###### [Invalid input parameter, params.redirect is : number, Boolean, null, undefined, BigInt, Symbol, String(not URL), Object]()
