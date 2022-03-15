@@ -198,9 +198,11 @@ return Object
 
 **ASSERTION**  
 ```
-typeof OUTPUT.oauthSignIn === "function"
-typeof OUTPUT.uploadFiles === "function"
-typeof OUTPUT.getAccessToken === "function"
+    expect(typeof OUTPUT.oauthSignIn).toBe("function");
+    expect(typeof OUTPUT.uploadFiles).toBe("function");
+    expect(typeof OUTPUT.getAccessToken).toBe("function");
+    expect(OUTPUT.info).toBe(params);
+    expect(OUTPUT.accessToken).toBeNull();
 ```
   
 ##### Invalid
