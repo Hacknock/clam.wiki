@@ -198,9 +198,9 @@ return Object
 
 **ASSERTION**  
 ```
-typeof OUTPUT.getAuth === "function"
-typeof OUTPUT.getAuthInfo === "function"
+typeof OUTPUT.oauthSignIn === "function"
 typeof OUTPUT.uploadFiles === "function"
+typeof OUTPUT.getAccessToken === "function"
 ```
   
 ##### Invalid
