@@ -14,8 +14,153 @@ This chapter lists the test case for each module(class and method).
   
 ## Stellaria
 ### Constructor
+```
+Stellaria(params, name = "GCS");
+```
 #### Equivalence Partitioning
+##### Valid
+###### [Assumed valid parameter includes 'name']()
+
+**INPUT**  
+
+```
+params = {
+  clientId: [client ID: string],
+  redirectUrl: [redirect URL: string(URL)],
+  scope: [scope: string(URL)],
+}
+name = "GCS"
+```
+
+**OUTPUT**  
+```
+return Object
+```
+**ASSERTION**
+```
+OUTPUT.name === "GCS"
+typeof OUTPUT.getAuth === "function"
+typeof OUTPUT.getAuthInfo === "function"
+typeof OUTPUT.uploadFiles === "function"
+```
+
+###### [Assumed valid parameter includes no 'name']()
+
+**INPUT**  
+
+```
+params = {
+  clientId: [client ID: string],
+  redirectUrl: [redirect URL: string(URL)],
+  scope: [scope: string(URL)],
+}
+```
+
+**OUTPUT**  
+```
+return Object
+```
+
+**ASSERTION**
+```
+OUTPUT.name === "GCS"
+typeof OUTPUT.getAuth === "function"
+typeof OUTPUT.getAuthInfo === "function"
+typeof OUTPUT.uploadFiles === "function"
+```
+
+##### Invalid
+###### [No assumed 'name' value: number, Boolean, null, undefined, BigInt, String, Symbol, Object]()
+
+**INPUT**  
+
+```
+params = {
+  clientId: [client ID: string],
+  redirectUrl: [redirect URL: string(URL)],
+  scope: [scope: string(URL)],
+}
+name = [name: number, Boolean, null, undefined, BigInt, String(not "GCS"), Symbol, Object]
+```
+
+**OUTPUT**  
+```
+throw Error("'name' value is invalid. You must input 'GCS'")
+```
+**ASSERTION**
+```
+toThrowError("'name' value is invalid. You must input 'GCS'")
+```
+
+###### [No assumed params.clientId value: number, Boolean, null, undefined, BigInt, Symbol, Object]()
+
+**INPUT**  
+
+```
+params = {
+  clientId: [client ID: number, Boolean, null, undefined, BigInt, Symbol, Object],
+  redirectUrl: [redirect URL: string(URL)],
+  scope: [scope: string(URL)],
+}
+name = [name: string]
+```
+
+**OUTPUT**  
+```
+throw Error("params.clientId is invalid. You must input string value.")
+```
+**ASSERTION**
+```
+toThrowError("params.clientId is invalid. You must input string value.")
+```
+
+###### [No assumed params.redirectUrl value: number, Boolean, null, undefined, BigInt, String(not URL), Symbol, Object]()
+
+**INPUT**  
+
+```
+params = {
+  clientId: [client ID: string],
+  redirectUrl: [redirect URL: number, Boolean, null, undefined, BigInt, String(not URL), Symbol, Object],
+  scope: [scope: string(URL)],
+}
+name = [name: string]
+```
+
+**OUTPUT**  
+```
+throw Error("params.redirectUrl is invalid. You must input string value which is URL.")
+```
+**ASSERTION**
+```
+toThrowError("params.redirectUrl is invalid. You must input string value which is URL.")
+```
+
+###### [No assumed params.scope value: number, Boolean, null, undefined, BigInt, String(not URL), Symbol, Object]()
+
+**INPUT**  
+
+```
+params = {
+  clientId: [client ID: string],
+  redirectUrl: [redirect URL: string(URL)],
+  scope: [scope: number, Boolean, null, undefined, BigInt, String(not URL), Symbol, Object],
+}
+name = [name: string]
+```
+
+**OUTPUT**  
+```
+throw Error("params.scope is invalid. You must input string value which is URL.")
+```
+**ASSERTION**
+```
+toThrowError("params.scope is invalid. You must input string value which is URL.")
+```
+
 #### Boundary Value Analysis
+
+
 ### getAuth
 #### Equivalence Partitioning
 #### Boundary Value Analysis
