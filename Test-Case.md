@@ -438,4 +438,217 @@ throw Error(
 
 ### uploadFiles
 #### Equivalence Partitioning
+##### Valid
+###### [fileList(more than 2 files), bucketName are valid without accessToken]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [fileList(more than 2 files), bucketName and accessToken are valid]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [fileList(only one file), bucketName are valid without accessToken]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [fileList(only one file), bucketName and accessToken are valid]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [fileName in file; include query string such as "=", "&", "?" and "/"]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [a part of fileList is failed to be uploaded]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+##### Invalid
+###### [Input file as fileList]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [Invalid fileList: number, Boolean, undefined, String, BigInt, Symbol]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+
+###### [Invalid bucketName; fetch is failed(404 error)]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [Invalid bucketName: number, Boolean, undefined, Object, BigInt, Symbol]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [Invalid accessToken; fetch is failed(403? error)]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [Invalid accessToken; both of instance value and argument are empty]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [Invalid accessToken: number, Boolean, undefined, Object, BigInt, Symbol]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+###### [Invalid fileName in file type; empty]()
+  
+**INPUT**  
+```
+
+```
+
+**OUTPUT**  
+```
+```
+
+**ASSERTION**  
+```
+```
+
+
 #### Boundary Value Analysis
