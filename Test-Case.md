@@ -425,7 +425,8 @@ const argument = null
 ```
 throw Error(
         "The argument is null.You must input location which is Object, not null."
-      );```
+      );
+```
 
 **ASSERTION**  
 ```
