@@ -394,6 +394,47 @@ return {
       });
 ```
 
+##### Invalid
+###### [Invalid input parameter, params.clientId is : number, Boolean, undefined, String, BigInt, Symbol]()
+  
+**INPUT**  
+```
+const argument = [number, Boolean, null, undefined, String, BigInt, Symbol]
+```
+
+
+**OUTPUT**  
+```
+throw Error("You must input location which is Object.");
+```
+
+**ASSERTION**  
+```
+.toThrow(/^You must input location which is Object.$/);
+```
+
+###### [Invalid input parameter, params.clientId is : null]()
+  
+**INPUT**  
+```
+const argument = null
+```
+
+
+**OUTPUT**  
+```
+throw Error(
+        "The argument is null.You must input location which is Object, not null."
+      );```
+
+**ASSERTION**  
+```
+.toThrow(
+        /^The argument is null.You must input location which is Object, not null.$/
+      );
+```
+
+
 ### uploadFiles
 #### Equivalence Partitioning
 #### Boundary Value Analysis
