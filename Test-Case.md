@@ -277,9 +277,123 @@ throw Error("params.scope is invalid value. You must set string value which is a
 ### oauthSignIn
 #### Equivalence Partitioning
 #### Boundary Value Analysis
+
 ### getAccessToken
 #### Equivalence Partitioning
-#### Boundary Value Analysis
+##### Valid
+###### [location has hash and access_token]()
+  
+**INPUT**  
+```
+      const url = "http://localhost";
+      const dummyToken = crypto
+        .randomBytes(160)
+        .toString("hex")
+        .substring(0, 160);
+      const dummyJoint = crypto.randomBytes(4).toString("hex").substring(0, 4);
+      Object.defineProperty(window, "location", {
+        value: {
+          href: `${url}/#state=pass-through%20value&access_token=${dummyJoint}.${dummyToken}&token_type=Bearer&expires_in=1000&scope=https://www.googleapis.com/auth/devstorage.read_only`,
+          hash: `#state=pass-through%20value&access_token=${dummyJoint}.${dummyToken}&token_type=Bearer&expires_in=1000&scope=https://www.googleapis.com/auth/devstorage.read_only`,
+          configurable: true,
+        },
+      });
+```
+
+**OUTPUT**  
+```
+return { token: `${dummyJoint}.${dummyToken}` }
+```
+
+**ASSERTION**  
+```
+.toStrictEqual({ token: `${dummyJoint}.${dummyToken}` })
+```
+###### [location has hash but it does not have access_token]()
+  
+**INPUT**  
+```
+      const url = "http://localhost";
+      Object.defineProperty(window, "location", {
+        value: {
+          href: `${url}/#state=pass-through%20value`,
+          hash: "#state=pass-through%20value",
+          configurable: true,
+        },
+      });
+```
+
+**OUTPUT**  
+```
+return {
+        token: null,
+        message: "This location has no access token info.",
+      }
+```
+
+**ASSERTION**  
+```
+.toStrictEqual({
+        token: null,
+        message: "This location has no access token info.",
+      });
+```
+
+###### [location does not have hash]()
+  
+**INPUT**  
+```
+      const url = "http://localhost";
+      Object.defineProperty(window, "location", {
+        value: {
+          href: url,
+          configurable: true,
+        },
+      });
+```
+
+**OUTPUT**  
+```
+return {
+        token: null,
+        message: "This location has no access token info.",
+      }
+```
+
+**ASSERTION**  
+```
+.toStrictEqual({
+        token: null,
+        message: "This location has no access token info.",
+      });
+```
+
+###### [location is an empty Object]()
+  
+**INPUT**  
+```
+      delete window.location.href;
+      delete window.location.hash;
+      delete window.location.token;
+      delete window.location.configurable;
+```
+
+**OUTPUT**  
+```
+return {
+        token: null,
+        message: "This location has no access token info.",
+      }
+```
+
+**ASSERTION**  
+```
+.toStrictEqual({
+        token: null,
+        message: "This location has no access token info.",
+      });
+```
+
 ### uploadFiles
 #### Equivalence Partitioning
 #### Boundary Value Analysis
