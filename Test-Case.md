@@ -449,6 +449,7 @@ throw Error(
   - bucketName: bucketName = "hogehoge"
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
   - callback: 
+  
 ```(err, fileName) => {
           if (err) {
             console.error("failure: " + fileName);
