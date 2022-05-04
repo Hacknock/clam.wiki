@@ -463,25 +463,64 @@ throw Error(
 
 **OUTPUT**  
 
-call `success` callback function with the file name.
+callback function without error.
 
 **ASSERTION**  
 
 ```
-        success: (a) => {
-          expect(a).toString();
-          console.log("success: " + a);
-        },
-        failure: (a) => {
-          expect(a).toBeNull();
-          console.log("failure: " + a);
+        callback: (err, fileName) => {
+          expect(err).toBeNull();
+          expect(fileName).toBe("foo.txt");
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
         },
 ```
 
 ###### [fetch is failed]()
 
 **INPUT**  
+- Argument
+  - event
+    - event.target.result = "hogehoge"
+- Bind
+  - bucketName: bucketName = "hogehoge"
+  - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - callback: 
+  
+```
+(err, fileName) => {
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        }
+```
 
+**OUTPUT**  
+
+callback function with error. Error message is "404 Error occurred by fetch."
+
+  
+**ASSERTION**  
+
+```
+        callback: (err, fileName) => {
+          expect(err).toBe("404 Error occurred by fetch.");
+          expect(fileName).toBe("foo.txt");
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        },
+```
 
 ###### [fetch result does not include mediaLink]()
 
