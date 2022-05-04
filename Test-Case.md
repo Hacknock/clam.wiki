@@ -438,7 +438,7 @@ throw Error(
 ### uploadFile
 #### Equivalence Partitioning
 ##### Valid
-###### [All parameters are fine]()
+###### [All parameters and fetch result are fine]()
 
 **INPUT**  
 
@@ -467,6 +467,17 @@ call `success` callback function with the file name.
           console.log("failure: " + a);
         },
 ```
+
+###### [fetch is failed]()
+###### [fetch result does not include mediaLink]()
+
+##### Invalid
+###### [`event.target.result` is not set]()
+###### [`this.bucketName` is not set]()
+###### [`this.file` is not set]()
+###### [`this.file.name` is not set]()
+###### [`this.file.type` is not set]()
+###### [`this.token` is not set]()
 
 ### uploadFiles
 #### Equivalence Partitioning
