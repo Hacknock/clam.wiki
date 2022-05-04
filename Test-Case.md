@@ -448,8 +448,14 @@ throw Error(
 - Bind
   - bucketName: bucketName = "hogehoge"
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
-  - success: `(a) => {console.log("success: " + a);`
-  - failure: `(a) => {console.log("failure: " + a);`
+  - callback: ```(err, fileName) => {
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        }```
 
 **OUTPUT**  
 
@@ -469,6 +475,10 @@ call `success` callback function with the file name.
 ```
 
 ###### [fetch is failed]()
+
+**INPUT**  
+
+
 ###### [fetch result does not include mediaLink]()
 
 ##### Invalid
