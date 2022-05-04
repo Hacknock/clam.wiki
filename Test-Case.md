@@ -524,6 +524,45 @@ callback function with error. Error message is "404 Error occurred by fetch."
 
 ###### [fetch result does not include mediaLink]()
 
+**INPUT**  
+- Argument
+  - event
+    - event.target.result = "hogehoge"
+- Bind
+  - bucketName: bucketName = "hogehoge"
+  - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - callback: 
+  
+```
+(err, fileName) => {
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        }
+```
+
+**OUTPUT**  
+
+callback function with error. Error message is "No mediaLink"
+
+**ASSERTION**  
+
+```
+        callback: (err, fileName) => {
+          expect(err).toBe("No mediaLink");
+          expect(fileName).toBe("foo.txt");
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        },
+```
+
 ##### Invalid
 ###### [`event.target.result` is not set]()
 ###### [`this.bucketName` is not set]()
