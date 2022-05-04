@@ -435,6 +435,35 @@ throw Error(
       );
 ```
 
+### uploadFile
+#### Equivalence Partitioning
+##### Valid
+###### [All parameters are fine]()
+
+**INPUT**
+- Argument
+  - event
+    - event.target.result = "hogehoge"
+- Bind
+  - bucketName: bucketName = "hogehoge"
+  - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - success: `(a) => {console.log("success: " + a);`
+  - failure: `(a) => {console.log("failure: " + a);`
+
+**OUTPUT**
+call `success` callback function with the file name.
+
+**ASSERTION**
+``
+        success: (a) => {
+          expect(a).toString();
+          console.log("success: " + a);
+        },
+        failure: (a) => {
+          expect(a).toBeNull();
+          console.log("failure: " + a);
+        },
+``
 
 ### uploadFiles
 #### Equivalence Partitioning
