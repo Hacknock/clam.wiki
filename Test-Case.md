@@ -440,7 +440,8 @@ throw Error(
 ##### Valid
 ###### [All parameters are fine]()
 
-**INPUT**
+**INPUT**  
+
 - Argument
   - event
     - event.target.result = "hogehoge"
@@ -450,10 +451,12 @@ throw Error(
   - success: `(a) => {console.log("success: " + a);`
   - failure: `(a) => {console.log("failure: " + a);`
 
-**OUTPUT**
+**OUTPUT**  
+
 call `success` callback function with the file name.
 
-**ASSERTION**
+**ASSERTION**  
+
 ``
         success: (a) => {
           expect(a).toString();
