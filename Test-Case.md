@@ -450,14 +450,16 @@ throw Error(
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
   - callback: 
   
-```(err, fileName) => {
+```
+(err, fileName) => {
           if (err) {
             console.error("failure: " + fileName);
             console.error(err);
           } else {
             console.log("success: " + fileName);
           }
-        }```
+        }
+```
 
 **OUTPUT**  
 
