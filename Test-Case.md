@@ -565,10 +565,47 @@ callback function with error. Error message is "No mediaLink"
 
 ##### Invalid
 ###### [`event.target.result` is not set]()
+  
+**INPUT**  
+- Argument
+  - event = "hogehoge"
+- Bind
+  - bucketName: bucketName = "hogehoge"
+  - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - callback: 
+```
+(err, fileName) => {
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        }
+```
+  
+**OUTPUT**  
+
+callback function with error. Error message is "The argument is empty or the event does not include 'event.target.result.'"
+  
+**ASSERTION**  
+```
+callback: (err, fileName) => {
+          expect(err).toBe(
+            "The argument is empty or the event does not include 'event.target.result.'"
+          );
+          expect(fileName).toBe("foo.txt");
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        },
+```
+
 ###### [`this.bucketName` is not set]()
 ###### [`this.file` is not set]()
-###### [`this.file.name` is not set]()
-###### [`this.file.type` is not set]()
 ###### [`this.token` is not set]()
 
 ### uploadFiles
