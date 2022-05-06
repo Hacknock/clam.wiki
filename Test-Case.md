@@ -689,7 +689,6 @@ callback: (err, fileName) => {
   - event
     - event.target.result = "hogehoge"
 - Bind
-  - bucketName: bucketName = "hogehoge"
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
   - callback: 
   
