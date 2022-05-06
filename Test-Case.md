@@ -683,6 +683,45 @@ callback: (err, fileName) => {
 ```
 
 ###### [`this.bucketName` is not set]()
+**INPUT**  
+
+- Argument
+  - event
+    - event.target.result = "hogehoge"
+- Bind
+  - bucketName: bucketName = "hogehoge"
+  - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - callback: 
+  
+```
+(err, fileName) => {
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        }
+```
+
+**OUTPUT**  
+
+callback function output an error which is "bucketName is not binded. Please set bucketName.".
+
+**ASSERTION**  
+
+```
+        callback: (err, fileName) => {
+          expect(err).toBe("bucketName is not binded. Please set bucketName.");
+          expect(fileName).toBe("foo.txt");
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        },
+```
 ###### [`this.file` is not set]()
 ###### [`this.token` is not set]()
 
