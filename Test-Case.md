@@ -448,6 +448,7 @@ throw Error(
 - Bind
   - bucketName: bucketName = "hogehoge"
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - token: "j30f23jf023f"
   - callback: 
   
 ```
@@ -489,6 +490,7 @@ callback function without error.
 - Bind
   - bucketName: bucketName = "hogehoge"
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - token: "j30f23jf023f"
   - callback: 
   
 ```
@@ -531,6 +533,7 @@ callback function with error. Error message is "404 Error occurred by fetch."
 - Bind
   - bucketName: bucketName = "hogehoge"
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - token: "j30f23jf023f"
   - callback: 
   
 ```
@@ -572,6 +575,7 @@ callback function with error. Error message is "No mediaLink"
 - Bind
   - bucketName: bucketName = "hogehoge"
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - token: "j30f23jf023f"
   - callback: 
 ```
 (err, fileName) => {
@@ -612,6 +616,7 @@ callback: (err, fileName) => {
 - Bind
   - bucketName: bucketName = "hogehoge"
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - token: "j30f23jf023f"
   - callback: 
 ```
 (err, fileName) => {
@@ -650,6 +655,7 @@ callback: (err, fileName) => {
 - Bind
   - bucketName: bucketName = "hogehoge"
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - token: "j30f23jf023f"
   - callback: 
 ```
 (err, fileName) => {
@@ -690,6 +696,7 @@ callback: (err, fileName) => {
     - event.target.result = "hogehoge"
 - Bind
   - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - token: "j30f23jf023f"
   - callback: 
   
 ```
@@ -722,7 +729,89 @@ callback function output an error which is "bucketName is not binded. Please set
         },
 ```
 ###### [`this.file` is not set]()
+
+**INPUT**  
+
+- Argument
+  - event
+    - event.target.result = "hogehoge"
+- Bind
+  - bucketName: bucketName = "hogehoge"
+  - token: "j30f23jf023f"
+  - callback: 
+  
+```
+(err, fileName) => {
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        }
+```
+
+**OUTPUT**  
+
+callback function output error. "file is not set. Please bind file."
+
+**ASSERTION**  
+
+```
+        callback: (err, fileName) => {
+          expect(err).toBe("file is not set. Please bind file.");
+          expect(fileName).toBeNull();
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        },
+```
+
 ###### [`this.token` is not set]()
+
+**INPUT**  
+
+- Argument
+  - event
+    - event.target.result = "hogehoge"
+- Bind
+  - bucketName: bucketName = "hogehoge"
+  - file: file = `new File(["foo"], "foo.txt", {type: "text/plain"});`
+  - token: "j30f23jf023f"
+  - callback: 
+  
+```
+(err, fileName) => {
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        }
+```
+
+**OUTPUT**  
+
+callback function throws error. "token is not set. Please bind token"
+
+**ASSERTION**  
+
+```
+        callback: (err, fileName) => {
+          expect(err).toBe("token is not set. Please bind token");
+          expect(fileName).toBe("foo.txt");
+          if (err) {
+            console.error("failure: " + fileName);
+            console.error(err);
+          } else {
+            console.log("success: " + fileName);
+          }
+        },
+```
 
 ### uploadFiles
 #### Equivalence Partitioning
