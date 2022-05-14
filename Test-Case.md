@@ -173,9 +173,9 @@ toThrowError("params.scope is invalid. You must input string value which is URL.
 
 
 ## GCS
-### Constructor
+### setCred
 ```
-GCS(params)
+setCred(params)
 ```
 #### Equivalence Partitioning
 ##### Valid
@@ -198,9 +198,6 @@ return Object
 
 **ASSERTION**  
 ```
-    expect(typeof OUTPUT.oauthSignIn).toBe("function");
-    expect(typeof OUTPUT.uploadFiles).toBe("function");
-    expect(typeof OUTPUT.getAccessToken).toBe("function");
     expect(OUTPUT.info).toBe(params);
     expect(OUTPUT.accessToken).toBeNull();
 ```
