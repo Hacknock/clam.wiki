@@ -53,6 +53,57 @@ This chapter lists the test case for each module(class and method).
 |GCS|setCred|Invalid input parameter, params.scope is String(not scope URL)|Invalid|✅|
 |GCS|setCred|Invalid input parameter, params.scope is String(not URL)|Invalid|✅|
 |GCS|setCred|Invalid input parameter, params.scope is Object|Invalid|✅|
+|GCS|uploadFile|All parameters are fine|Valid|✅|
+|GCS|uploadFile|fetch is failed|Valid|✅|
+|GCS|uploadFile|fetch result does not include mediaLink|Valid|✅|
+|GCS|uploadFile|event.target.result is not set|Invalid|✅|
+|GCS|uploadFile|event.target is not set|Invalid|✅|
+|GCS|uploadFile|event is not set|Invalid|✅|
+|GCS|uploadFile|this.bucketName is not set|Invalid|✅|
+|GCS|uploadFile|this.file is not set|Invalid|✅|
+|GCS|uploadFile|this.token is not set|Invalid|✅|
+|GCS|uploadFile|fileName includes "&"|Invalid|✅|
+|GCS|uploadFile|fileName includes "="|Invalid|✅|
+|GCS|uploadFile|fileName includes "?"|Invalid|✅|
+|GCS|uploadFile|fileName includes "/"|Invalid|✅|
+|GCS|uploadFiles|fileList(more than 2 files), bucketName are valid without accessToken|Valid|✅|
+|GCS|uploadFiles|fileList(more than 2 files), bucketName and accessToken are valid|Valid|✅|
+|GCS|uploadFiles|fileList(only one file), bucketName are valid without accessToken|Valid|✅|
+|GCS|uploadFiles|fileList(only one file), bucketName and accessToken are valid|Valid|✅|
+|GCS|uploadFiles|The first argument is not FileList (number)|Invalid|✅|
+|GCS|uploadFiles|The first argument is not FileList (Boolean)|Invalid|✅|
+|GCS|uploadFiles|The first argument is not FileList (undefined)|Invalid|✅|
+|GCS|uploadFiles|The first argument is not FileList (String)|Invalid|✅|
+|GCS|uploadFiles|The first argument is not FileList (BigInt)|Invalid|✅|
+|GCS|uploadFiles|The first argument is not FileList (Symbol)|Invalid|✅|
+|GCS|uploadFiles|The first argument is not FileList (Object)|Invalid|✅|
+|GCS|uploadFiles|The first argument is not FileList (File)|Invalid|✅|
+|ToolKit|detectURL|http://localhost|Valid|✅|
+|ToolKit|detectURL|http://localhost:3000|Valid|✅|
+|ToolKit|detectURL|http://localhost/hogehoge|Valid|✅|
+|ToolKit|detectURL|http://localhost:3000/hogehoge|Valid|✅|
+|ToolKit|detectURL|http://localhost/hogehoge/hoge|Valid|✅|
+|ToolKit|detectURL|http://localhost:3000/hogehoge/hoge|Valid|✅|
+|ToolKit|detectURL|https://hacknock.com|Valid|✅|
+|ToolKit|detectURL|https://test.hacknock.com|Valid|✅|
+|ToolKit|detectURL|https://leadyou.test.hacknock.com|Valid|✅|
+|ToolKit|detectURL|https://hacknock.com/hoge/hogehoge|Valid|✅|
+|ToolKit|detectURL|https://test.hacknock.com/hoge/hogehoge|Valid|✅|
+|ToolKit|detectURL|https://leadyou.test.hacknock.com/hoge/hogehoge|Valid|✅|
+|ToolKit|detectURL|http://localhos|Invalid|✅|
+|ToolKit|detectURL|http://locahost:3000|Invalid|✅|
+|ToolKit|detectURL|http://lcalhost/hogehoge|Invalid|✅|
+|ToolKit|detectURL|http://ocalhost:3000/hogehoge|Invalid|✅|
+|ToolKit|detectURL|http://localhost3000|Invalid|✅|
+|ToolKit|detectURL|http://hacknock.com|Invalid|✅|
+|ToolKit|detectURL|https://hacknock|Invalid|✅|
+|ToolKit|detectURL|http://leadyou.test.hacknock.com|Invalid|✅|
+|ToolKit|detectURL|http://hacknock.com/hoge|Invalid|✅|
+|ToolKit|detectURL|http://test.hacknock.com/hoge|Invalid|✅|
+|ToolKit|detectURL|http://leadyou.test.hacknock.com/hoge|Invalid|✅|
+|ToolKit|detectURL|http://hacknock.com/hoge/hogehoge|Invalid|✅|
+|ToolKit|detectURL|http://test.hacknock.com/hoge/hogehoge|Invalid|✅|
+|ToolKit|detectURL|http://leadyou.test.hacknock.com/hoge/hogehoge|Invalid|✅|
   
 ## Clam
 ### Constructor
