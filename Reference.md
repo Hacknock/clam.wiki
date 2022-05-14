@@ -1,11 +1,11 @@
-# Stellaria
+# Clam
 
-`Stellaria` class is an entry point to your application or service.
+`Clam` class is an entry point to your application or service.
 
 ## Constructor
 
 ```
-Stellaria(params, name = "GCS");
+Clam(params, name = "GCS");
 ```
 
 ### [JSDoc](https://jsdoc.app/index.html)
@@ -17,9 +17,9 @@ Stellaria(params, name = "GCS");
 * @param {string} params.scope - Scope is access permission level. Please refer to [OAuth2.0 scope on Google Developer](https://developers.google.com/identity/protocols/oauth2/scopes).
 
 ### Usage
-#### Stellaria(params: JSON)
-Make new instance of Stellaria with params.
-If you do not set `name` argument, Stellaria connects to Google Cloud Storage as default.  
+#### Clam(params: JSON)
+Make new instance of Clam with params.
+If you do not set `name` argument, Clam connects to Google Cloud Storage as default.  
 params is a json setting value to connect Google Cloud Storage.
 
 ##### Example 
@@ -31,7 +31,7 @@ const params = {
   scope: [Scope you set on Google API Console],
 }
 
-const stellaria = new Stellaria(params);
+const clam = new Clam(params);
 
 ```
 
