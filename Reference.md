@@ -184,3 +184,9 @@ const result = await gcs.uploadFiles(files, [Bucket Name], callback);
 `uploadFile` is a method to upload a file.
 
 #### [JSDoc](https://jsdoc.app/index.html)
+* @param {*} event - This parameter is set by addEventListener
+* - Bind Parameters -
+  * @param {string} bucketName - The bucket name you will upload a file.
+  * @param {File} file - The file you will upload
+  * @param {string} token - The access token you got in authorization
+  * @param {Function} callback - The callback function. 1st argument is an error message. 2nd argument is the file name you will upload.
