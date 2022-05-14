@@ -28,6 +28,31 @@ This chapter lists the test case for each module(class and method).
 |GCS|getAccessToken|Invalid argument is BigInt|Invalid|✅|
 |GCS|getAccessToken|Invalid argument is Symbol|Invalid|✅|
 |GCS|getAccessToken|Invalid argument is String|Invalid|✅|
+|GCS|setCred|Assumed valid parameter|Valid|✅|
+|GCS|setCred|Invalid input parameter, params.clientId is number|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.clientId is Boolean|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.clientId is null|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.clientId is undefined|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.clientId is BigInt|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.clientId is Symbol|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.clientId is Object|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.redirectUrl is number|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.redirectUrl is Boolean|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.redirectUrl is null|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.redirectUrl is undefined|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.redirectUrl is BigInt|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.redirectUrl is Symbol|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.redirectUrl is String(not URL)|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.redirectUrl is Object|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.scope is number|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.scope is Boolean|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.scope is null|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.scope is undefined|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.scope is BigInt|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.scope is Symbol|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.scope is String(not scope URL)|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.scope is String(not URL)|Invalid|✅|
+|GCS|setCred|Invalid input parameter, params.scope is Object|Invalid|✅|
   
 ## Clam
 ### Constructor
