@@ -17,7 +17,17 @@ This chapter lists the test case for each module(class and method).
 |Class|Method|Test Case|Valid or Invalid|Implementation|
 |-----|------|---------|----------------|--------------|
 |GCS|constructor|Assumed valid parameter, Check instance variables|Valid|✅|
-|||||❌|
+|GCS|getAccessToken|location has hash and access_token|Valid|✅|
+|GCS|getAccessToken|location has hash but it does not have access_token|Valid|✅|
+|GCS|getAccessToken|location does not have hash|Valid|✅|
+|GCS|getAccessToken|location is an empty Object|Valid|✅|
+|GCS|getAccessToken|Invalid argument is number|Invalid|✅|
+|GCS|getAccessToken|Invalid argument is Boolean|Invalid|✅|
+|GCS|getAccessToken|Invalid argument is null|Invalid|✅|
+|GCS|getAccessToken|Invalid argument is undefined|Invalid|✅|
+|GCS|getAccessToken|Invalid argument is BigInt|Invalid|✅|
+|GCS|getAccessToken|Invalid argument is Symbol|Invalid|✅|
+|GCS|getAccessToken|Invalid argument is String|Invalid|✅|
   
 ## Clam
 ### Constructor
