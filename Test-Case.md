@@ -16,7 +16,7 @@ This chapter lists the test case for each module(class and method).
 
 |Class|Method|Test Case|Valid or Invalid|Implementation|
 |-----|------|---------|----------------|--------------|
-|||||✅|
+|GCS|constructor|Assumed valid parameter, Check instance variables|Valid|✅|
 |||||❌|
   
 ## Clam
