@@ -16,8 +16,8 @@ This chapter lists the test case for each module(class and method).
 
 |Class|Method|Test Case|Valid or Invalid|Implementation|
 |-----|------|---------|----------------|--------------|
-|||||✔️ &#x2714; &#xFE0F;|
-
+|||||✅|
+|||||❌|
   
 ## Clam
 ### Constructor
