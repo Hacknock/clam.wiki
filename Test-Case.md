@@ -12,10 +12,10 @@ We make the test case by following the steps below.
 # The Test Case
 This chapter lists the test case for each module(class and method).
   
-## Stellaria
+## Clam
 ### Constructor
 ```
-Stellaria(params, name = "GCS");
+Clam(params, name = "GCS");
 ```
 #### Equivalence Partitioning
 ##### Valid
